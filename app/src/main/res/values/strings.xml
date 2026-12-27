@@ -6,10 +6,25 @@
     <string name="task3_title">Задание 3: ViewModel и состояние</string>
     <string name="welcome_text">Добро пожаловать!</string>
     <string name="click_me">Нажми меня</string>
+    <string name="button_clicked">Кнопка нажата!</string>
+    <plurals name="button_clicks">
+        <item quantity="one">Кнопка нажата %d раз!</item>
+        <item quantity="few">Кнопка нажата %d раза!</item>
+        <item quantity="many">Кнопка нажата %d раз!</item>
+        <item quantity="other">Кнопка нажата %d раза!</item>
+    </plurals>
     <string name="counter">Счетчик: %d</string>
     <string name="name_hint">Введите имя</string>
     <string name="email_hint">Введите email</string>
     <string name="message_hint">Введите сообщение</string>
+    <string name="feedback_title">Форма обратной связи</string>
+    <string name="name_label">Имя</string>
+    <string name="email_label">Email</string>
+    <string name="message_label">Сообщение</string>
+    <string name="clear">Очистить</string>
+    <string name="submit_success">Успешно!</string>
+    <string name="submit_error">Ошибка</string>
+    <string name="submission_id">ID: %1$d</string>
     <string name="submit">Отправить</string>
     <string name="retry">Повторить</string>
     <string name="loading">Загрузка...</string>

@@ -30,12 +30,13 @@ class Task3ViewModel(
      * Обработка Intent от UI
      */
     fun handleIntent(intent: Task3Intent) {
+        if (_state.value.uiState is UiState.Loading) return
+
         when (intent) {
             is Task3Intent.NameChanged -> handleNameChanged(intent.name)
             is Task3Intent.EmailChanged -> handleEmailChanged(intent.email)
             is Task3Intent.MessageChanged -> handleMessageChanged(intent.message)
-            is Task3Intent.SubmitClicked -> handleSubmit()
-            is Task3Intent.RetryClicked -> handleRetry()
+            Task3Intent.SubmitClicked, Task3Intent.RetryClicked -> handleSubmit()
             is Task3Intent.ClearClicked -> handleClear()
         }
     }
@@ -68,15 +69,6 @@ class Task3ViewModel(
             )
         }
         updateUiStateAfterValidation()
-    }
-    
-    private fun handleRetry() {
-        _state.update { currentState ->
-            currentState.copy(
-                uiState = UiState.Idle,
-                validationErrors = null
-            )
-        }
     }
     
     private fun handleClear() {
@@ -164,16 +156,10 @@ class Task3ViewModel(
     
     private fun updateUiStateAfterValidation() {
         _state.update { currentState ->
-            if (currentState.uiState is UiState.ValidationError) {
-                val newUiState = if (currentState.validationErrors == null) {
-                    UiState.Idle
-                } else {
-                    UiState.ValidationError(currentState.validationErrors)
-                }
-                currentState.copy(uiState = newUiState)
-            } else {
-                currentState
-            }
+            currentState.copy(
+                uiState = currentState.validationErrors?.let { UiState.ValidationError(it) }
+                    ?: UiState.Idle
+            )
         }
     }
 }
