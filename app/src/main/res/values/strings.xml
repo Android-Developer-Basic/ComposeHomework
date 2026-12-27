@@ -17,6 +17,14 @@
     <string name="name_hint">Введите имя</string>
     <string name="email_hint">Введите email</string>
     <string name="message_hint">Введите сообщение</string>
+    <string name="feedback_title">Форма обратной связи</string>
+    <string name="name_label">Имя</string>
+    <string name="email_label">Email</string>
+    <string name="message_label">Сообщение</string>
+    <string name="clear">Очистить</string>
+    <string name="submit_success">Успешно!</string>
+    <string name="submit_error">Ошибка</string>
+    <string name="submission_id">ID: %1$d</string>
     <string name="submit">Отправить</string>
     <string name="retry">Повторить</string>
     <string name="loading">Загрузка...</string>
